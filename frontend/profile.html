@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>My Profile & Reviews</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>My Profile & Reviews</h1>
+    <button onclick="window.location.href='index.html'">Back to Library</button>
+  </header>
+  <main>
+    <section id="user-reviews"></section>
+  </main>
+
+  <script>
+    async function loadUserReviews() {
+      const res = await fetch('/profile/reviews', { credentials: 'include' });
+      if (!res.ok) {
+        document.getElementById('user-reviews').innerText = 'Please log in first.';
+        return;
+      }
+      const reviews = await res.json();
+      if (!reviews.length) {
+        document.getElementById('user-reviews').innerText = 'You have no reviews yet.';
+        return;
+      }
+      document.getElementById('user-reviews').innerHTML = reviews.map(r => `
+        <div class="review-card">
+          <h3>${r.gameName}</h3>
+          <p>Rating: ${r.rating} stars</p>
+          <p>${r.review}</p>
+          <p><em>Date: ${new Date(r.date).toLocaleString()}</em></p>
+          <hr/>
+        </div>
+      `).join('');
+    }
+    loadUserReviews();
+  </script>
+</body>
+</html>

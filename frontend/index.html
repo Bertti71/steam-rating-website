@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Steam Game Review</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>My Steam Library</h1>
+    <div class="auth">
+      <input id="username" placeholder="Username" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="loginBtn" onclick="login()">Login</button>
+      <button id="registerBtn" onclick="register()">Register</button>
+      <button id="profileBtn" style="display:none;" onclick="goToProfile()">My Profile</button>
+      <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="game-list" class="game-list"></section>
+
+    <section id="latest-review-box" style="margin-top: 20px; padding: 10px; border-top: 1px solid #ccc;">
+      <h2>Most Recent Review</h2>
+      <div id="latest-review-content">No reviews yet.</div>
+    </section>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
